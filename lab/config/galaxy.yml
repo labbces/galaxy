@@ -20,3 +20,5 @@ galaxy:
   database_connection: DATABASE_CONNECTION
   # Gerar um valor aleatório (até 56 bytes) e manter só no servidor
   id_secret: ID_SECRET
+  ftp_upload_dir: /srv/galaxy/server/database/ftp
+  ftp_upload_site: FTP_UPLOAD_SITE
