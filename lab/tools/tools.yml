@@ -1,0 +1,16 @@
+# Ferramentas da instância Galaxy do laboratório
+# Instalação: shed-tools install -g URL_DO_GALAXY -a $GALAXY_API_KEY -t tools.yml
+install_repository_dependencies: true
+install_resolver_dependencies: true
+install_tool_dependencies: false
+
+tools:
+  - name: maxquant
+    owner: galaxyp
+    tool_shed_url: https://toolshed.g2.bx.psu.edu
+    tool_panel_section_label: Proteômica
+
+  - name: fragpipe
+    owner: galaxyp
+    tool_shed_url: https://toolshed.g2.bx.psu.edu
+    tool_panel_section_label: Proteômica

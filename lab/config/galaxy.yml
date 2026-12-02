@@ -1,0 +1,22 @@
+# Modelo do galaxy.yml do laboratório — SEM SEGREDOS
+# Na implantação: copiar para /srv/galaxy/server/config/galaxy.yml
+# e substituir ADMIN_EMAIL, DATABASE_CONNECTION e ID_SECRET no servidor.
+
+gravity:
+  process_manager: systemd
+  galaxy_root: /srv/galaxy/server
+  galaxy_user: galaxy
+  galaxy_group: galaxy
+  virtualenv: /srv/galaxy/server/.venv
+  gunicorn:
+    bind: "0.0.0.0:8080"   # temporário até nginx/HTTPS
+
+galaxy:
+  admin_users: ADMIN_EMAIL
+  conda_auto_install: true
+  conda_auto_init: true
+  job_config_file: /srv/galaxy/server/config/job_conf.yml
+  # Ex.: postgresql:///galaxy?host=/var/run/postgresql (socket, sem senha)
+  database_connection: DATABASE_CONNECTION
+  # Gerar um valor aleatório (até 56 bytes) e manter só no servidor
+  id_secret: ID_SECRET

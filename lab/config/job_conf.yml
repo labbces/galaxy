@@ -1,0 +1,23 @@
+# Configuração de execução de jobs do Galaxy do laboratório
+# Sem segredos: pode ser versionado
+
+runners:
+  local:
+    load: galaxy.jobs.runners.local:LocalJobRunner
+    workers: 2            # no máximo 2 jobs simultâneos (VM com 8 GB)
+
+execution:
+  default: local_default
+  environments:
+    local_default:
+      runner: local
+    local_fragpipe:
+      runner: local
+      env:
+        # O wrapper do FragPipe usa esta variável para o --ram (padrão: 8192)
+        - name: GALAXY_MEMORY_MB
+          value: "5120"   # VM de teste; ajustar na produção
+
+tools:
+  - id: fragpipe
+    environment: local_fragpipe

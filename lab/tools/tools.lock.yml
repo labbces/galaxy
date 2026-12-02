@@ -1,0 +1,19 @@
+# Ferramentas instaladas e testadas na VM (revisões fixas) — usar na produção
+# Gerado com get-tool-list em 30/11/2026 e completado manualmente
+install_repository_dependencies: true
+install_resolver_dependencies: true
+install_tool_dependencies: false
+
+tools:
+- name: fragpipe
+  owner: galaxyp
+  revisions:
+  - bccd2dd41f18
+  tool_panel_section_label: Proteômica
+  tool_shed_url: toolshed.g2.bx.psu.edu
+- name: maxquant
+  owner: galaxyp
+  revisions:
+  - fce1301d386c
+  tool_panel_section_label: Proteômica
+  tool_shed_url: toolshed.g2.bx.psu.edu
